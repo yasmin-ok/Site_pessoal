@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atividades Extras — Yasmin Gabrielli</title>
+  <link rel="stylesheet" href="css/atividades.css">
+</head>
+
+<body>
+
+  <nav class="Menu" aria-label="Menu principal">
+    <img src="fotos/logo_yasmin.png" alt="Logo Yasmin" class="logo">
+    <div class="nav-links" id="nav-links">
+      <a href="./index.html">Sobre</a>
+      <a href="./trabalhos.html">Trabalhos</a>
+      <a href="./CURRICULO YAS/curriculo.html" class="btn-curriculo"
+        aria-label="Ver currículo — abre em nova aba">Currículo</a>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  </nav>
+
+  <header id="conteudo-principal" class="pagina-principal" tabindex="-1">
+    <h1>Atividades <em>Extras</em></h1>
+    <p>Trabalhos desenvolvidos em sala de aula e projetos complementares</p>
+  </header>
+
+  <main>
+
+    <section class="atividades" aria-label="Prática de Design">
+      <h2>Prática de Design</h2>
+      <p>Atividades visuais criadas em sala de aula explorando composição e estética digital.</p>
+      <div class="img-design" role="list">
+        <figure role="listitem">
+          <img src="fotos/Atividade ariana grande.png" alt="Composição digital com tema Ariana Grande">
+          <figcaption>Composição — Ariana Grande</figcaption>
+        </figure>
+        <figure role="listitem">
+          <img src="fotos/Yasmin Café e Arte (P1).png" alt="Projeto Café e Arte desenvolvido na avaliação P1">
+          <figcaption>Café &amp; Arte — P1</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="Padrões" aria-label="Padrões de Projeto de Sítios Internet I">
+      <h2>Padrões de Projeto de Sítios Internet I</h2>
+      <p>Galeria de imagens desenvolvida como projeto da disciplina.</p>
+      <a href="trabalhos/Minha galeria de imagens.zip" class="img-link"
+        aria-label="Baixar projeto: Minha Galeria de Imagens (arquivo ZIP)">
+        <figure>
+          <img src="fotos/Galeria de imagens.png" alt="Prévia da galeria de imagens criada na disciplina">
+          <figcaption>Baixar — Minha Galeria de Imagens</figcaption>
+        </figure>
+      </a>
+    </section>
+
+    <section class="Redes" aria-label="Redes e Internet">
+      <h2>Redes e Internet</h2>
+      <p class="redes-texto">Projeto desenvolvido para a avaliação P1 da disciplina de Redes e Internet.</p>
+      <a href="trabalhos/redes e internet.download" class="btn-projeto" aria-label="Ver projeto de Redes e Internet">Ver
+        Projeto →</a>
+    </section>
+
+  </main>
+
+  <button id="btn-topo" aria-label="Voltar ao topo da página" aria-hidden="true" title="Voltar ao topo">↑</button>
+
+  <footer role="contentinfo">
+    <div class="footer-logos">
+      <a href="https://www.fateclins.edu.br/web/" target="_blank" aria-label="Site da Fatec Lins — abre em nova aba">
+        <img src="fotos/logo_fatec_br.png" alt="Logo da Fatec" class="fatec">
+      </a>
+      <a href="https://www.instagram.com/yas.min_yes?igsh=MW9pa2M1Mm5odDg1MQ==" target="_blank"
+        aria-label="Instagram de Yasmin Gabrielli — abre em nova aba">
+        <img src="fotos/instagram foto logo.png" alt="Instagram" class="insta">
+      </a>
+    </div>
+    <p class="footer-copy">&copy; Desenvolvido por Yasmin G.Rodrigues</p>
+  </footer>
+
+  <script>
+    function iniciarMenu() {
+      let botaoMenu = document.querySelector('.menu-toggle');
+      let linksNavegacao = document.querySelector('.nav-links');
+
+      function alternarMenu() {
+        if (linksNavegacao.classList.contains('open')) {
+          linksNavegacao.classList.remove('open');
+          botaoMenu.setAttribute('aria-expanded', 'false');
+          botaoMenu.setAttribute('aria-label', 'Abrir menu');
+        } else {
+          linksNavegacao.classList.add('open');
+          botaoMenu.setAttribute('aria-expanded', 'true');
+          botaoMenu.setAttribute('aria-label', 'Fechar menu');
+        }
+      }
+
+      botaoMenu.addEventListener('click', alternarMenu);
+    }
+
+    function iniciarBtnTopo() {
+      let btnTopo = document.getElementById('btn-topo');
+      btnTopo.setAttribute('aria-hidden', 'true');
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 300) {
+          btnTopo.classList.add('visivel');
+          btnTopo.removeAttribute('aria-hidden');
+        } else {
+          btnTopo.classList.remove('visivel');
+          btnTopo.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      btnTopo.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        let conteudoPrincipal = document.getElementById('conteudo-principal');
+        conteudoPrincipal.focus();
+      });
+    }
+
+    iniciarMenu();
+    iniciarBtnTopo();
+  </script>
+</body>
+
+</html>

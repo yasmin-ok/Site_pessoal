@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabalhos em Destaque — Yasmin Gabrielli</title>
+  <link rel="stylesheet" href="css/trabalhos.css">
+</head>
+ 
+<body>
+ 
+  <nav class="Menu" aria-label="Menu principal">
+    <img src="fotos/logo_yasmin.png" alt="Logo Yasmin" class="logo">
+    <div class="nav-links" id="nav-links">
+      <a href="./index.html">Sobre</a>
+      <a href="trabalhos.html" class="active" aria-current="page">Trabalhos</a>
+      <a href="atividades.html">Atividades Extras</a>
+      <a href="./CURRICULO YAS/curriculo.html" class="btn-curriculo" aria-label="Ver currículo — abre em nova aba">Currículo</a>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  </nav>
+ 
+  <header id="conteudo-principal" class="titulo" tabindex="-1">
+    <h1>Trabalhos em <em>Destaque</em></h1>
+    <p>Projetos desenvolvidos ao longo do curso de Sistemas para Internet</p>
+  </header>
+ 
+  <main class="TrabalhosDestaque" aria-label="Lista de trabalhos">
+    <ul class="trabalhos" role="list">
+ 
+      <li class="card-trabalho">
+        <div class="card-number" aria-hidden="true">01</div>
+        <h2>Site de um Livro</h2>
+        <p>Atividade desenvolvida utilizando o Google Sites para criar uma página dedicada à apresentação de um livro.</p>
+        <a href="https://sites.google.com/view/livroweb/home"
+           target="_blank"
+           class="btn-projeto"
+           aria-label="Ver projeto: Site de um Livro — abre em nova aba">Ver Projeto →</a>
+      </li>
+ 
+      <li class="card-trabalho">
+        <div class="card-number" aria-hidden="true">02</div>
+        <h2>Design Digital</h2>
+        <p>Atividades práticas de design utilizando ferramentas como Photoshop, explorando composição e edição visual.</p>
+        <a href="trabalhos/demon slayer.psd"
+           class="btn-projeto"
+           aria-label="Baixar projeto: Design Digital (arquivo PSD)">Ver Projeto →</a>
+      </li>
+ 
+      <li class="card-trabalho">
+        <div class="card-number" aria-hidden="true">03</div>
+        <h2>Trabalho Interdisciplinar</h2>
+        <p>Projeto desenvolvido para apresentação em sala utilizando HTML e CSS com foco em estrutura e estilo.</p>
+        <a href="trabalhos/trabalho-inter-V-04.1.rar"
+           class="btn-projeto"
+           aria-label="Baixar projeto: Trabalho Interdisciplinar (arquivo RAR)">Ver Projeto →</a>
+      </li>
+ 
+    </ul>
+  </main>
+ 
+  <button id="btn-topo" aria-label="Voltar ao topo da página" aria-hidden="true" title="Voltar ao topo">↑</button>
+ 
+  <footer role="contentinfo">
+    <div class="footer-logos">
+      <a href="https://www.fateclins.edu.br/web/"
+         target="_blank"
+         aria-label="Site da Fatec Lins — abre em nova aba">
+        <img src="fotos/logo_fatec_br.png" alt="Logo da Fatec" class="fatec">
+      </a>
+      <a href="https://www.instagram.com/yas.min_yes?igsh=MW9pa2M1Mm5odDg1MQ=="
+         target="_blank"
+         aria-label="Instagram de Yasmin Gabrielli — abre em nova aba">
+        <img src="fotos/instagram foto logo.png" alt="Instagram" class="insta">
+      </a>
+    </div>
+    <p class="footer-copy">&copy; Desenvolvido por Yasmin G.Rodrigues</p>
+  </footer>
+
+  <script>
+    function iniciarMenu() {
+      let botaoMenu = document.querySelector('.menu-toggle');
+      let linksNavegacao = document.querySelector('.nav-links');
+
+      function alternarMenu() {
+        if (linksNavegacao.classList.contains('open')) {
+          linksNavegacao.classList.remove('open');
+          botaoMenu.setAttribute('aria-expanded', 'false');
+          botaoMenu.setAttribute('aria-label', 'Abrir menu');
+        } else {
+          linksNavegacao.classList.add('open');
+          botaoMenu.setAttribute('aria-expanded', 'true');
+          botaoMenu.setAttribute('aria-label', 'Fechar menu');
+        }
+      }
+
+      botaoMenu.addEventListener('click', alternarMenu);
+    }
+
+    function iniciarBtnTopo() {
+      let btnTopo = document.getElementById('btn-topo');
+      btnTopo.setAttribute('aria-hidden', 'true');
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 300) {
+          btnTopo.classList.add('visivel');
+          btnTopo.removeAttribute('aria-hidden');
+        } else {
+          btnTopo.classList.remove('visivel');
+          btnTopo.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      btnTopo.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        let conteudoPrincipal = document.getElementById('conteudo-principal');
+        conteudoPrincipal.focus();
+      });
+    }
+
+    iniciarMenu();
+    iniciarBtnTopo();
+  </script>
+
+</body>
+
+</html>
